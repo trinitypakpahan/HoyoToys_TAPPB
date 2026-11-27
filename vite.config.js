@@ -5,6 +5,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 export default defineConfig({
   plugins: [
     react(),
+    // Di dalam vite.config.js
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
@@ -15,10 +16,10 @@ export default defineConfig({
         background_color: '#ffffff',
         display: 'standalone',
         icons: [
-          { src: '/logo-hoyo.png', sizes: '192x192', type: 'image/png' },
-          { src: '/logo-hoyo.png', sizes: '512x512', type: 'image/png' }
+          { src: '/logo-hoyo.png', sizes: 'any', type: 'image/png' } // Ubah jadi 'any'
         ]
       }
     })
   ]
-})
+}
+)

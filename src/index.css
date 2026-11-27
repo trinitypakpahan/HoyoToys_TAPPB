@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-color: #f8f9fa;
+  --text-main: #1a1a1a;
+  --text-muted: #888;
+  --primary-hoyo: #5A88FF; /* Aksen Biru Hoyo */
+  --accent-pink: #E88CD2; /* Aksen Pink Hoyo */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+
+body { background-color: var(--bg-color); color: var(--text-main); padding-bottom: 70px; }
+
+/* Navbar Atas (Gryphline Style) */
+.top-navbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 15px 20px; background: #fff; border-bottom: 1px solid #eee;
+  position: sticky; top: 0; z-index: 50;
+}
+.logo-hoyo { height: 30px; }
+.search-bar {
+  flex: 1; margin: 0 20px; max-width: 500px; display: flex;
+}
+.search-bar input {
+  width: 100%; padding: 10px 20px; border-radius: 20px; border: 1px solid #ddd;
+  outline: none; background: #f1f3f5;
+}
+.search-btn {
+  background: var(--primary-hoyo); color: white; border: none;
+  padding: 0 20px; border-radius: 20px; margin-left: 10px; cursor: pointer; font-weight: 600;
+}
+
+/* Menu Kategori */
+.category-menu {
+  display: flex; overflow-x: auto; padding: 15px 20px; background: #fff; gap: 25px;
+  font-size: 14px; font-weight: 500; color: #555; border-bottom: 1px solid #eee;
+}
+.category-menu span { cursor: pointer; white-space: nowrap; }
+.category-menu span:hover { color: var(--primary-hoyo); }
+
+/* Grid Produk */
+.page-title { padding: 30px 20px; font-size: 28px; font-weight: 700; }
+.product-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 30px; padding: 0 20px 40px;
+}
+.merch-card {
+  background: #fff; border-radius: 12px; overflow: hidden; cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s; text-decoration: none; color: inherit;
+}
+.merch-card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+.merch-img { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+.merch-info { padding: 15px; text-align: center; }
+.merch-cat { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+.merch-name { font-size: 15px; font-weight: 600; line-height: 1.4; margin-bottom: 12px; }
+.merch-price { font-size: 14px; color: var(--accent-pink); font-weight: 600; }
+.merch-price del { color: #bbb; font-weight: 400; margin-right: 8px; }
+
+/* Halaman Detail */
+.detail-container { max-width: 800px; margin: 20px auto; padding: 20px; background: #fff; border-radius: 12px; }
+.detail-img { width: 100%; border-radius: 12px; max-height: 500px; object-fit: contain; margin-bottom: 20px;}
+.detail-price { font-size: 24px; color: var(--accent-pink); font-weight: bold; margin: 15px 0; }
+.btn-back { background: #eee; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; margin-bottom: 20px; font-weight: 600; }
+
+/* Bottom Nav */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+  display: flex; justify-content: space-around; padding: 12px 0;
+  border-top: 1px solid #eee; z-index: 100;
+}
+.nav-item { display: flex; flex-direction: column; align-items: center; font-size: 12px; color: var(--text-muted); text-decoration: none; }
+.nav-item.active { color: var(--primary-hoyo); font-weight: 600; }

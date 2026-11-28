@@ -27,14 +27,14 @@ export default function Login() {
       <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '15px', marginTop: '20px' }}>
         <input 
           type="text" 
-          placeholder="Username (admin)" 
+          placeholder="Username" 
           value={username} 
           onChange={(e) => setUsername(e.target.value)}
           style={{ padding: '12px', borderRadius: '8px', border: '1px solid #ccc' }}
         />
         <input 
           type="password" 
-          placeholder="Password (admin123)" 
+          placeholder="Password" 
           value={password} 
           onChange={(e) => setPassword(e.target.value)}
           style={{ padding: '12px', borderRadius: '8px', border: '1px solid #ccc' }}

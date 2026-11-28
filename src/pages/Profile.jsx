@@ -6,7 +6,7 @@ export default function Profile() {
         <p><strong>HoyoToys</strong> adalah aplikasi PWA untuk melihat katalog merchandise resmi dari game HoyoVerse.</p>
         <p>Dibuat untuk memenuhi tugas Praktikum PPB.</p>
         <p><strong>Versi:</strong> 1.0.0</p>
-        <p><strong>Developer:</strong> [Nama Kamu]</p>
+        <p><strong>Developer:</strong> Trinity Octavio C. Pakpahan </p>
       </div>
     </div>
   )

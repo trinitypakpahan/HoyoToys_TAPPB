@@ -1,35 +1,41 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom' // Tambah useNavigate
 import { useState, useEffect } from 'react'
+import { useAuth } from '../context/AuthContext' // Import useAuth
 
 export default function MerchCard({ item }) {
   const [isFav, setIsFav] = useState(false)
+  const { user } = useAuth() // Ambil data user
+  const navigate = useNavigate() // Buat pindah halaman
 
-  // Cek apakah barang ini sudah ada di favorit saat halaman dimuat
   useEffect(() => {
     const saved = JSON.parse(localStorage.getItem('hoyotoys_favs') || '[]')
     setIsFav(saved.includes(item.id))
   }, [item.id])
 
   const toggleFav = (e) => {
-    e.preventDefault() // Mencegah pindah halaman saat tombol love diklik
+    e.preventDefault() 
+
+    // VALIDASI: Jika tidak ada user, lempar ke halaman login
+    if (!user) {
+      alert('Kamu harus login dulu untuk menambahkan ke favorit!')
+      navigate('/login')
+      return
+    }
+
     let saved = JSON.parse(localStorage.getItem('hoyotoys_favs') || '[]')
-    
     if (saved.includes(item.id)) {
-      saved = saved.filter(id => id !== item.id) // Hapus dari favorit
+      saved = saved.filter(id => id !== item.id)
       setIsFav(false)
     } else {
-      saved.push(item.id) // Tambah ke favorit
+      saved.push(item.id)
       setIsFav(true)
     }
     localStorage.setItem('hoyotoys_favs', JSON.stringify(saved))
-    // Trigger custom event agar halaman lain bisa update (opsional)
     window.dispatchEvent(new Event('fav-updated'))
   }
 
   return (
     <Link to={`/merch/${item.id}`} className="merch-card" style={{ position: 'relative' }}>
-      
-      {/* Tombol Love */}
       <button 
         onClick={toggleFav} 
         style={{
@@ -42,7 +48,6 @@ export default function MerchCard({ item }) {
       >
         {isFav ? '❤️' : '🤍'}
       </button>
-
       <img src={item.image_url} alt={item.name} className="merch-img" />
       <div className="merch-info">
         <div className="merch-cat">{item.category}</div>
